@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك الاتحاد | Union Bank Jordan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== شاشة تسجيل الدخول ==================== -->
+  <section id="loginView" class="login-screen">
+    <div class="login-bg-shapes" aria-hidden="true">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+    </div>
+
+    <div class="login-container">
+      <div class="login-hero">
+        <div class="brand-badge">
+          <img src="logo.jpeg" alt="بنك الاتحاد - Union Bank Jordan" class="brand-logo-full" />
+        </div>
+
+        <h1>إدارة أموالك بذكاء،<br />وأمان مصرفي أردني متكامل.</h1>
+        <p>تجربة مصرفية رقمية تحاكي البنوك الأردنية الحديثة: حساب بالدينار الأردني، حوالات فورية عبر كليك والآيبان، وإدارة البطاقات وإيصالات معتمدة للطباعة.</p>
+
+        <div class="login-features">
+          <div class="feature-pill">
+            <span class="dot"></span>
+            تحويلات فورية بين الحسابات والمستفيدين
+          </div>
+          <div class="feature-pill">
+            <span class="dot"></span>
+            إدارة البطاقات وتجميدها بضغطة زر
+          </div>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-header">
+          <h2>تسجيل الدخول</h2>
+          <p>أدخل بياناتك للوصول إلى حسابك المصرفي</p>
+        </div>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="form-group">
+            <label for="loginIdentifier">اسم المستخدم أو البريد الإلكتروني</label>
+            <input type="text" id="loginIdentifier" placeholder="مثال: mohammad أو mohammad@gmail.com" autocomplete="username" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">كلمة المرور</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" placeholder="••••••" autocomplete="current-password" required />
+              <button type="button" class="icon-btn-inline" id="toggleLoginPass" title="إظهار/إخفاء كلمة المرور" aria-label="إظهار كلمة المرور">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="loginError" class="form-error hidden" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            دخول آمن إلى الحساب
+          </button>
+        </form>
+
+        <div class="demo-accounts-box">
+          <div class="demo-title">الحسابات التجريبية  ( كلمة المرور للجميع: 123456):</div>
+          <div class="demo-buttons">
+            <button type="button" class="demo-user-btn" data-user="mohammad" data-pass="123456">
+              <span class="demo-avatar">مح</span>
+              <span>
+                <strong>محمد شريف العواملة</strong>
+                <small>mohammad / 123456</small>
+              </span>
+            </button>
+            <button type="button" class="demo-user-btn" data-user="sara" data-pass="123456">
+              <span class="demo-avatar alt">سر</span>
+              <span>
+                <strong>سارة الرواشدة</strong>
+                <small>sara / 123456</small>
+              </span>
+            </button>
+            <button type="button" class="demo-user-btn" data-user="omar" data-pass="123456">
+              <span class="demo-avatar">عم</span>
+              <span>
+                <strong>عمر الطراونة</strong>
+                <small>omar / 123456</small>
+              </span>
+            </button>
+            <button type="button" class="demo-user-btn" data-user="khalid" data-pass="123456">
+              <span class="demo-avatar alt">خل</span>
+              <span>
+                <strong>خالد الحوراني</strong>
+                <small>khalid / 123456</small>
+              </span>
+            </button>
+          </div>
+          <p class="demo-pin-note">رمز تأكيد التحويلات التجريبي (PIN): <code class="mono">1234</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== التطبيق المصرفي الرئيسي ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- خلفية الجوال عند فتح القائمة -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- الشريط الجانبي -->
+    <aside id="sidebar" class="sidebar" aria-label="القائمة الرئيسية">
+      <div class="sidebar-header">
+        <div class="brand-badge compact">
+          <span class="brand-logo-mark" role="img" aria-label="بنك الاتحاد"></span>
+          <div>
+            <strong>بنك الاتحاد</strong>
+            <small>UNION BANK</small>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="إغلاق القائمة">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>لوحة التحكم</span>
+        </button>
+        <button class="nav-item" data-view="accounts">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          <span>الحسابات البنكية</span>
+        </button>
+        <button class="nav-item" data-view="transfers">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+          <span>تحويل الأموال</span>
+        </button>
+        <button class="nav-item" data-view="beneficiaries">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>المستفيدون</span>
+        </button>
+        <button class="nav-item" data-view="cards">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>البطاقات</span>
+        </button>
+        <button class="nav-item" data-view="transactions">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>سجل العمليات</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>الإعدادات والأمان</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div id="sidebarAvatar" class="avatar-circle">أم</div>
+          <div class="user-mini-info">
+            <strong id="sidebarUserName">أحمد المنصور</strong>
+            <small id="sidebarUserTier">العميل المميز</small>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost btn-block logout-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="فتح القائمة">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">لوحة التحكم</h1>
+            <p id="pageSubtitle" class="page-subtitle">نظرة شاملة على أرصدتك وحركاتك المالية</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="toggleBalanceMaskBtn" class="icon-btn" title="إخفاء/إظهار الأرصدة" aria-label="إخفاء الأرصدة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+
+          <button id="themeToggleBtn" class="icon-btn" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل السمة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <div class="notif-wrapper">
+            <button id="notifBtn" class="icon-btn" title="الإشعارات" aria-label="الإشعارات">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="notifBadge" class="notif-badge hidden">0</span>
+            </button>
+            <div id="notifDropdown" class="notif-dropdown hidden">
+              <div class="notif-dropdown-header">
+                <strong>الإشعارات</strong>
+                <button id="markAllReadBtn" class="text-link">تحديد الكل كمقروء</button>
+              </div>
+              <div id="notifList" class="notif-list"></div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-sm hide-sm" data-goto="transfers">
+            + تحويل سريع
+          </button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- 1. لوحة التحكم -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="kpi-grid">
+            <div class="kpi-card primary-gradient">
+              <div class="kpi-head">
+                <span>إجمالي الرصيد (بالدينار الأردني)</span>
+                <span class="kpi-chip">محدث الآن</span>
+              </div>
+              <div id="dashTotalBalance" class="kpi-value mono balance-sensitive">0.00 د.أ</div>
+              <div class="kpi-foot">
+                <span id="dashAccountCount">حساب جاري نشط</span>
+                <button class="text-link light" data-goto="accounts">عرض التفاصيل ←</button>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span>إجمالي الوارد (هذا الشهر)</span>
+                <span class="badge badge-success">دخل</span>
+              </div>
+              <div id="dashTotalIncome" class="kpi-value mono text-success balance-sensitive">0.00 د.أ</div>
+              <div class="kpi-foot"><span>رواتب وحوالات مستلمة</span></div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span>إجمالي الصادر (هذا الشهر)</span>
+                <span class="badge badge-danger">مصروفات</span>
+              </div>
+              <div id="dashTotalExpense" class="kpi-value mono text-danger balance-sensitive">0.00 د.أ</div>
+              <div class="kpi-foot"><span>حوالات كليك وفواتير ومشتريات</span></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- حساباتي السريعة + الرسم البياني -->
+            <div class="dash-col-main">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>الحسابات المصرفية</h3>
+                    <p class="card-sub">ملخص أرصدة حساباتك الحالية</p>
+                  </div>
+                  <button class="btn btn-outline btn-sm" data-goto="accounts">إدارة الحسابات</button>
+                </div>
+                <div id="dashAccountsList" class="dash-accounts-grid"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>تحليل التدفق المالي</h3>
+                    <p class="card-sub">مقارنة الوارد والصادر خلال الأشهر الأخيرة</p>
+                  </div>
+                  <div class="chart-legend">
+                    <span><i class="legend-dot income"></i> وارد</span>
+                    <span><i class="legend-dot expense"></i> صادر</span>
+                  </div>
+                </div>
+                <div id="cashflowChart" class="chart-box"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>أحدث العمليات</h3>
+                    <p class="card-sub">آخر 5 حركات تمت على حساباتك</p>
+                  </div>
+                  <button class="btn btn-outline btn-sm" data-goto="transactions">السجل الكامل</button>
+                </div>
+                <div id="dashRecentTxns" class="txn-list"></div>
+              </div>
+            </div>
+
+            <!-- العمود الجانبي: تحويل سريع + البطاقة النشطة -->
+            <div class="dash-col-side">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>تحويل سريع</h3>
+                    <p class="card-sub">أرسل الأموال لمستفيد محفوظ</p>
+                  </div>
+                </div>
+                <form id="quickTransferForm" class="stack-form">
+                  <div class="form-group">
+                    <label for="qtFromAccount">من حساب</label>
+                    <select id="qtFromAccount" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="qtBeneficiary">إلى المستفيد</label>
+                    <select id="qtBeneficiary" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="qtAmount">المبلغ</label>
+                    <div class="input-with-unit">
+                      <input type="number" id="qtAmount" min="1" step="0.01" placeholder="0.00" required />
+                      <span id="qtCurrencyUnit" class="unit-tag">د.أ</span>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">متابعة التحويل</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>بطاقتي الرئيسية</h3>
+                    <p class="card-sub">حالة البطاقة والحد الشهري</p>
+                  </div>
+                  <button class="text-link" data-goto="cards">كل البطاقات</button>
+                </div>
+                <div id="dashPrimaryCard"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. الحسابات -->
+        <section id="view-accounts" class="view-section">
+          <div class="section-toolbar">
+            <div>
+              <h2>جميع الحسابات البنكية</h2>
+              <p>عرض أرقام الآيبان، الأرصدة، أو فتح حساب فرعي جديد</p>
+            </div>
+            <button id="openNewAccountBtn" class="btn btn-primary">+ فتح حساب فرعي جديد</button>
+          </div>
+          <div id="accountsGrid" class="accounts-grid"></div>
+        </section>
+
+        <!-- 3. تحويل الأموال -->
+        <section id="view-transfers" class="view-section">
+          <div class="transfer-layout">
+            <div class="card transfer-card">
+              <div class="transfer-tabs" role="tablist">
+                <button type="button" class="tab-btn active" data-transfer-mode="beneficiary">تحويل لمستفيد / آيبان</button>
+                <button type="button" class="tab-btn" data-transfer-mode="internal">تحويل بين حساباتي</button>
+              </div>
+
+              <form id="transferForm" class="stack-form">
+                <div class="form-group">
+                  <label for="trFromAccount">الحساب المحول منه</label>
+                  <select id="trFromAccount" required></select>
+                </div>
+
+                <!-- وضع التحويل بين حساباتي -->
+                <div id="internalDestWrap" class="form-group hidden">
+                  <label for="trToInternalAccount">الحساب المحول إليه</label>
+                  <select id="trToInternalAccount"></select>
+                </div>
+
+                <!-- وضع التحويل لمستفيد أو آيبان -->
+                <div id="externalDestWrap" class="stack-form">
+                  <div class="form-group">
+                    <label for="trBeneficiarySelect">اختر مستفيداً محفوظاً (أو أدخل آيبان جديد)</label>
+                    <select id="trBeneficiarySelect"></select>
+                  </div>
+
+                  <div id="manualIbanFields" class="grid-2 hidden">
+                    <div class="form-group">
+                      <label for="trManualName">اسم المستفيد</label>
+                      <input type="text" id="trManualName" placeholder="الاسم الكامل للمستفيد" />
+                    </div>
+                    <div class="form-group">
+                      <label for="trManualIban">رقم الآيبان (IBAN)</label>
+                      <input type="text" id="trManualIban" class="mono" placeholder="JO..." />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="trAmount">المبلغ المراد تحويله</label>
+                    <div class="input-with-unit">
+                      <input type="number" id="trAmount" min="1" step="0.01" placeholder="0.00" required />
+                      <span id="trCurrencyTag" class="unit-tag">د.أ</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="trPurpose">غرض التحويل</label>
+                    <select id="trPurpose">
+                      <option value="مصروفات شخصية">مصروفات شخصية</option>
+                      <option value="تحويل عائلي">تحويل عائلي</option>
+                      <option value="إيجار وعقارات">إيجار وعقارات</option>
+                      <option value="سداد فواتير وخدمات">سداد فواتير وخدمات</option>
+                      <option value="تجارة وأعمال">تجارة وأعمال</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="trNote">ملاحظة الحوالة (اختياري)</label>
+                  <input type="text" id="trNote" placeholder="مثال: دفعة شهر ديسمبر" maxlength="80" />
+                </div>
+
+                <div id="fxPreviewBox" class="fx-preview hidden"></div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                  مراجعة وتأكيد الحوالة
+                </button>
+              </form>
+            </div>
+
+            <div class="card transfer-info-card">
+              <h3>تفاصيل التحويل والأمان</h3>
+              <ul class="info-checklist">
+                <li><strong>حوالات كليك الفورية (CliQ):</strong> التحويلات المحلية بين البنوك الأردنية تصل لحظياً وبدون عمولة.</li>
+                <li><strong>تحويل العملات التلقائي:</strong> عند التحويل بين حسابين بعملتين مختلفتين، يتم تطبيق سعر الصرف المعتمد مقابل الدينار الأردني.</li>
+                <li><strong>تحقق ثنائي:</strong> تتطلب كل حوالة إدخال رمز الأمان السري (<code class="mono">1234</code> تجريبياً).</li>
+              </ul>
+
+              <div class="fx-rates-box">
+                <h4>أسعار الصرف المعتمدة</h4>
+                <div id="fxRatesTable" class="fx-rates-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. المستفيدون -->
+        <section id="view-beneficiaries" class="view-section">
+          <div class="section-toolbar">
+            <div>
+              <h2>قائمة المستفيدين</h2>
+              <p>أضف المستفيدين لتسهيل التحويل السريع لاحقاً</p>
+            </div>
+            <button id="addBeneficiaryBtn" class="btn btn-primary">+ إضافة مستفيد جديد</button>
+          </div>
+          <div id="beneficiariesGrid" class="beneficiaries-grid"></div>
+        </section>
+
+        <!-- 5. البطاقات -->
+        <section id="view-cards" class="view-section">
+          <div class="section-toolbar">
+            <div>
+              <h2>إدارة البطاقات البنكية</h2>
+              <p>تحكم في حدود الصرف، التجميد المؤقت، والدفع الإلكتروني</p>
+            </div>
+          </div>
+          <div id="cardsGrid" class="cards-management-grid"></div>
+        </section>
+
+        <!-- 6. سجل العمليات -->
+        <section id="view-transactions" class="view-section">
+          <div class="section-toolbar">
+            <div>
+              <h2>سجل العمليات المالية</h2>
+              <p>ابحث وصفّي جميع الحركات المصرفية أو قم بتصدير كشف الحساب</p>
+            </div>
+            <button id="exportCsvBtn" class="btn btn-outline">تصدير كشف الحساب (CSV)</button>
+          </div>
+
+          <div class="card">
+            <div class="filters-bar">
+              <input type="search" id="txnSearchInput" placeholder="ابحث بالوصف، الجهة، أو رقم المرجع..." />
+              <select id="txnAccountFilter">
+                <option value="all">كل الحسابات</option>
+              </select>
+              <select id="txnTypeFilter">
+                <option value="all">كل العمليات</option>
+                <option value="credit">وارد (إيداع)</option>
+                <option value="debit">صادر (سحب / تحويل)</option>
+              </select>
+            </div>
+
+            <div id="fullTransactionsList" class="txn-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 7. الإعدادات والأمان -->
+        <section id="view-settings" class="view-section">
+          <div class="settings-grid">
+            <div class="card">
+              <h3>البيانات الشخصية</h3>
+              <div id="profileDetailsList" class="profile-details"></div>
+            </div>
+
+            <div class="card">
+              <h3>الأمان ورمز التحويل (PIN)</h3>
+              <form id="changePinForm" class="stack-form">
+                <div class="form-group">
+                  <label for="currentPinInput">رمز التحويل الحالي</label>
+                  <input type="password" id="currentPinInput" maxlength="4" class="mono" placeholder="••••" required />
+                </div>
+                <div class="form-group">
+                  <label for="newPinInput">رمز التحويل الجديد (4 أرقام)</label>
+                  <input type="password" id="newPinInput" maxlength="4" pattern="\d{4}" class="mono" placeholder="••••" required />
+                </div>
+                <button type="submit" class="btn btn-primary">تحديث رمز الأمان</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== النوافذ المنبثقة (Modals) ==================== -->
+
+  <!-- نافذة تأكيد التحويل + PIN -->
+  <div id="confirmTransferModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">تأكيد عملية التحويل</h3>
+        <button type="button" class="icon-btn close-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="transferSummaryBox" class="summary-box"></div>
+        <form id="pinVerifyForm" class="stack-form">
+          <div class="form-group">
+            <label for="verifyPinInput">أدخل رمز التحويل السري (4 أرقام)</label>
+            <input type="password" id="verifyPinInput" maxlength="4" inputmode="numeric" class="mono pin-input" placeholder="1234" required />
+            <small class="hint-text">الرمز الافتراضي للحسابات التجريبية هو <code class="mono">1234</code></small>
+          </div>
+          <div id="pinVerifyError" class="form-error hidden"></div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline close-modal">إلغاء</button>
+            <button type="submit" class="btn btn-primary">تأكيد وإرسال الحوالة</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة نجاح التحويل / الإيصال الرسمي -->
+  <div id="receiptModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card receipt-modal-card">
+      <div class="modal-header no-print">
+        <h3>إشعار / وصل العملية البنكية</h3>
+        <button type="button" class="icon-btn close-modal">✕</button>
+      </div>
+      <div id="receiptModalBody" class="modal-body receipt-modal-body"></div>
+      <div class="modal-actions padded no-print">
+        <button type="button" id="printReceiptBtn" class="btn btn-outline">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          طباعة الوصل الرسمي
+        </button>
+        <button type="button" class="btn btn-primary close-modal">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة مستفيد جديد -->
+  <div id="addBeneficiaryModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>إضافة مستفيد جديد</h3>
+        <button type="button" class="icon-btn close-modal">✕</button>
+      </div>
+      <form id="addBeneficiaryForm" class="modal-body stack-form">
+        <div class="form-group">
+          <label for="benName">الاسم الكامل للمستفيد</label>
+          <input type="text" id="benName" placeholder="مثال: خالد محمد السالم" required />
+        </div>
+        <div class="form-group">
+          <label for="benAlias">الاسم المختصر (اختياري)</label>
+          <input type="text" id="benAlias" placeholder="مثال: خالد - العمل" />
+        </div>
+        <div class="form-group">
+          <label for="benBank">اسم البنك</label>
+          <select id="benBank">
+            <option value="بنك الاتحاد">بنك الاتحاد</option>
+            <option value="البنك العربي">البنك العربي</option>
+            <option value="بنك الإسكان للتجارة والتمويل">بنك الإسكان للتجارة والتمويل</option>
+            <option value="بنك الاتحاد">بنك الاتحاد</option>
+            <option value="بنك القاهرة عمان">بنك القاهرة عمان</option>
+            <option value="البنك الإسلامي الأردني">البنك الإسلامي الأردني</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="benIban">رقم الآيبان (IBAN)</label>
+          <input type="text" id="benIban" class="mono" placeholder="JO0000000000000000000000000000" minlength="14" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline close-modal">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ المستفيد</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة فتح حساب فرعي جديد -->
+  <div id="newAccountModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>فتح حساب فرعي جديد</h3>
+        <button type="button" class="icon-btn close-modal">✕</button>
+      </div>
+      <form id="newAccountForm" class="modal-body stack-form">
+        <div class="form-group">
+          <label for="newAccName">تسمية الحساب</label>
+          <input type="text" id="newAccName" placeholder="مثال: صندوق الطوارئ أو حساب السفر" required />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="newAccType">نوع الحساب</label>
+            <select id="newAccType">
+              <option value="savings">حساب توفير (عائد 4.5%)</option>
+              <option value="checking">حساب جاري</option>
+              <option value="foreign">حساب عملات</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newAccCurrency">العملة</label>
+            <select id="newAccCurrency">
+              <option value="JOD">دينار أردني (JOD)</option>
+              <option value="USD">دولار أمريكي (USD)</option>
+              <option value="EUR">يورو (EUR)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline close-modal">إلغاء</button>
+          <button type="submit" class="btn btn-primary">إنشاء الحساب فوراً</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- إشعارات Toast -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
